@@ -19,6 +19,10 @@ explain() {
 measure() {
   echo "== $1"
   explain
+  # each path on its own shows which one is slow
+  for path in ${paths//,/ }; do
+    echo "alone: $path $(./bin/loadgen -paths "$path" -workers 16 -duration 5s)"
+  done
   for run in 1 2 3; do
     ./bin/loadgen -paths "$paths" -workers 16 -duration 30s
   done
