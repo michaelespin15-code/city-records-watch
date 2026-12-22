@@ -84,13 +84,13 @@ func TestCursorWalksEveryChangeOnce(t *testing.T) {
 
 func TestStatusCodes(t *testing.T) {
 	for path, want := range map[string]int{
-		"/v1/changes?limit=0":                      400,
-		"/v1/changes?limit=5000":                   400,
-		"/v1/changes?cursor=***":                   400,
-		"/v1/records/nothing/1/history":            400,
-		"/v1/records/dob-violations/999/history":   404,
-		"/healthz":                                 200,
-		"/readyz":                                  200,
+		"/v1/changes?limit=0":                    400,
+		"/v1/changes?limit=5000":                 400,
+		"/v1/changes?cursor=***":                 400,
+		"/v1/records/nothing/1/history":          400,
+		"/v1/records/dob-violations/999/history": 404,
+		"/healthz":                               200,
+		"/readyz":                                200,
 	} {
 		if code, body := get(t, fake{}, path); code != want {
 			t.Errorf("%s: %d %s", path, code, body)

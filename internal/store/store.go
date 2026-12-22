@@ -31,9 +31,21 @@ func Open(ctx context.Context, url string) (*Store, error) {
 	return &Store{DB: db}, nil
 }
 
+// Migrate waits up to a minute for the database, so a service started
+// alongside it does not crash and back off.
 func (s *Store) Migrate(ctx context.Context) error {
-	_, err := s.DB.Exec(ctx, schema)
-	return err
+	deadline := time.Now().Add(time.Minute)
+	for {
+		_, err := s.DB.Exec(ctx, schema)
+		if err == nil || time.Now().After(deadline) {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(time.Second):
+		}
+	}
 }
 
 // scanContext is what a scan is compared against.
