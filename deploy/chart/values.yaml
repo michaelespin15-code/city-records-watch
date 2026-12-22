@@ -1,0 +1,12 @@
+image: city-records-watch:dev
+# A Secret made outside the chart, holding DATABASE_URL and POSTGRES_PASSWORD.
+existingSecret: city-records
+natsURL: nats://nats:4222
+api:
+  replicas: 2
+  drainDelay: 5s
+resources:
+  requests: {cpu: 50m, memory: 32Mi}
+  limits: {cpu: "1", memory: 256Mi}
+# Single Postgres and NATS with no persistence, for the cluster test only.
+bundled: true

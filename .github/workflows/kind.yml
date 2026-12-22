@@ -1,0 +1,13 @@
+name: kind
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  rolling-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: helm/kind-action@v1
+      - run: bash scripts/rolling.sh
+      - if: failure()
+        run: kubectl get pods -o wide; kubectl describe pods | tail -60; kubectl logs deploy/api --tail=40

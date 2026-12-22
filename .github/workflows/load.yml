@@ -1,0 +1,21 @@
+name: load
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: {POSTGRES_DB: records, POSTGRES_PASSWORD: ci}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with: {go-version: "1.27.5"}
+      - run: bash scripts/load.sh | tee load.txt
+        env: {DATABASE_URL: "postgres://postgres:ci@127.0.0.1:5432/records"}
+      - uses: actions/upload-artifact@v4
+        with: {name: load, path: load.txt}

@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: recorder}
+spec:
+  replicas: 1
+  # Two recorders would break the order between a batch and its end marker.
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: recorder}}
+  template:
+    metadata: {labels: {app: recorder}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 65532}
+      containers:
+        - name: recorder
+          image: {{ .Values.image }}
+          command: ["recorder"]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: {{ .Values.existingSecret }}, key: DATABASE_URL}}
+            - {name: NATS_URL, value: {{ .Values.natsURL | quote }}}
+          # It serves no port, so the only probe is that the process is running.
+          livenessProbe: {exec: {command: ["pgrep", "recorder"]}, periodSeconds: 20}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {{- toYaml .Values.resources | nindent 12 }}

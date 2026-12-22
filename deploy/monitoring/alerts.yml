@@ -1,0 +1,26 @@
+groups:
+  - name: city-records-watch
+    rules:
+      - alert: NoGoodScan
+        # The city writes these datasets daily or each weekday.
+        expr: cityrecords_last_good_scan_age_seconds > 4 * 86400
+        labels: {severity: page}
+        annotations: {summary: "No complete scan of {{ $labels.dataset }} in four days"}
+      - alert: ScanIncomplete
+        expr: cityrecords_scan_completeness_ratio != 1
+        labels: {severity: ticket}
+        annotations: {summary: "Last scan of {{ $labels.dataset }} did not match the city's row count"}
+      - alert: ConsumerBehind
+        expr: cityrecords_consumer_lag > 0
+        for: 30m
+        labels: {severity: ticket}
+        annotations: {summary: "Observations have waited 30 minutes for the recorder"}
+      - alert: SlowRequests
+        expr: histogram_quantile(0.99, sum by (le) (rate(cityrecords_request_seconds_bucket[5m]))) > 1
+        for: 10m
+        labels: {severity: ticket}
+        annotations: {summary: "p99 latency above one second"}
+      - alert: APIDown
+        expr: up{job="city-records-watch"} == 0
+        for: 2m
+        labels: {severity: page}
