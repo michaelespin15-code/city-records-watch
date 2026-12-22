@@ -1,0 +1,7 @@
+# gh run view 51144779486 --log, rolling update under traffic
+rolling-update (0s) drain delay 0s
+rolling-update (0s) rolled to city-records-watch:v2
+rolling-update (0s) {"seconds":90.008774336,"workers":8,"requests":257185,"failed":54,"requests_per_second":2857.3325422690045,"p50_ms":2.259,"p95_ms":4.387,"p99_ms":6.636}
+rolling-update (5s) drain delay 5s
+rolling-update (5s) rolled to city-records-watch:v2
+rolling-update (5s) {"seconds":90.001774815,"workers":8,"requests":136008,"failed":0,"requests_per_second":1511.1701994718046,"p50_ms":4.827,"p95_ms":9.284,"p99_ms":14.045}

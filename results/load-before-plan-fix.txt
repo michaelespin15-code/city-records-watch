@@ -1,0 +1,48 @@
+machine: 2 cores, 8 GB
+== without the indexes
+plan: kind = 'reappeared'
+  ->  Sort (actual time=58.945..60.272 rows=20 loops=1)
+        Sort Key: id
+        Sort Method: quicksort  Memory: 27kB
+              ->  Parallel Seq Scan on events (actual time=7.787..50.154 rows=7 loops=3)
+                    Rows Removed by Filter: 333327
+Execution Time: 60.333 ms
+plan: dataset = 'restaurant-inspections'
+  ->  Index Scan using events_pkey on events (actual time=0.059..0.195 rows=101 loops=1)
+        Rows Removed by Filter: 909
+Execution Time: 0.235 ms
+plan: dataset = 'dob-violations' AND key = '777'
+  ->  Sort (actual time=0.104..0.104 rows=5 loops=1)
+        Sort Key: id
+        Sort Method: quicksort  Memory: 25kB
+        ->  Index Scan using events_dataset_key_scan_field_kind_key on events (actual time=0.041..0.068 rows=5 loops=1)
+Execution Time: 0.143 ms
+alone: /v1/changes?limit=100 {"seconds":5.00230644,"workers":16,"requests":15903,"failed":0,"requests_per_second":3179.1335038642696,"p50_ms":4.814,"p95_ms":7.55,"p99_ms":10.629}
+alone: /v1/changes?dataset=restaurant-inspections&limit=100 {"seconds":5.005095599,"workers":16,"requests":13358,"failed":0,"requests_per_second":2668.8800914549724,"p50_ms":5.867,"p95_ms":8.276,"p99_ms":10.211}
+alone: /v1/changes?kind=reappeared {"seconds":5.899464471,"workers":16,"requests":86,"failed":0,"requests_per_second":14.577594360089842,"p50_ms":1106.574,"p95_ms":1231.754,"p99_ms":1384.391}
+alone: /v1/records/dob-violations/777/history {"seconds":5.002462193,"workers":16,"requests":23607,"failed":0,"requests_per_second":4719.076144749985,"p50_ms":3.253,"p95_ms":4.848,"p99_ms":6.433}
+alone: /v1/datasets {"seconds":5.00116047,"workers":16,"requests":55031,"failed":0,"requests_per_second":11003.64611975748,"p50_ms":1.366,"p95_ms":2.49,"p99_ms":3.345}
+{"seconds":30.522220822,"workers":16,"requests":2170,"failed":0,"requests_per_second":71.0957440697072,"p50_ms":256.878,"p95_ms":575.213,"p99_ms":816.509}
+{"seconds":30.114623049,"workers":16,"requests":2153,"failed":0,"requests_per_second":71.49350654321053,"p50_ms":251.803,"p95_ms":576.034,"p99_ms":799.406}
+{"seconds":30.186330517,"workers":16,"requests":2167,"failed":0,"requests_per_second":71.78746018101184,"p50_ms":247.225,"p95_ms":583.849,"p99_ms":823.385}
+== with the indexes
+plan: kind = 'reappeared'
+  ->  Index Scan using events_by_kind on events (actual time=0.047..0.155 rows=20 loops=1)
+Execution Time: 0.183 ms
+plan: dataset = 'restaurant-inspections'
+  ->  Index Scan using events_by_dataset on events (actual time=0.051..0.130 rows=101 loops=1)
+Execution Time: 0.165 ms
+plan: dataset = 'dob-violations' AND key = '777'
+  ->  Sort (actual time=0.090..0.091 rows=5 loops=1)
+        Sort Key: id
+        Sort Method: quicksort  Memory: 25kB
+        ->  Index Scan using events_dataset_key_scan_field_kind_key on events (actual time=0.028..0.060 rows=5 loops=1)
+Execution Time: 0.136 ms
+alone: /v1/changes?limit=100 {"seconds":5.003135161,"workers":16,"requests":15536,"failed":0,"requests_per_second":3105.2529064385194,"p50_ms":4.999,"p95_ms":7.535,"p99_ms":9.376}
+alone: /v1/changes?dataset=restaurant-inspections&limit=100 {"seconds":5.004991651,"workers":16,"requests":12828,"failed":0,"requests_per_second":2563.0412385277323,"p50_ms":6.02,"p95_ms":8.912,"p99_ms":11.323}
+alone: /v1/changes?kind=reappeared {"seconds":5.953605495,"workers":16,"requests":87,"failed":0,"requests_per_second":14.612993768744834,"p50_ms":1085.073,"p95_ms":1199.004,"p99_ms":1231.909}
+alone: /v1/records/dob-violations/777/history {"seconds":5.002313942,"workers":16,"requests":23422,"failed":0,"requests_per_second":4682.233116827437,"p50_ms":3.283,"p95_ms":4.839,"p99_ms":6.278}
+alone: /v1/datasets {"seconds":5.001029132,"workers":16,"requests":54310,"failed":0,"requests_per_second":10859.76477371178,"p50_ms":1.369,"p95_ms":2.549,"p99_ms":3.58}
+{"seconds":30.146158749,"workers":16,"requests":2176,"failed":0,"requests_per_second":72.1816672604161,"p50_ms":245.645,"p95_ms":590.585,"p99_ms":826.622}
+{"seconds":30.325765633,"workers":16,"requests":2200,"failed":0,"requests_per_second":72.54557153228131,"p50_ms":245.519,"p95_ms":578.94,"p99_ms":811.087}
+{"seconds":30.402676462,"workers":16,"requests":2146,"failed":0,"requests_per_second":70.5858907745265,"p50_ms":265.084,"p95_ms":571.581,"p99_ms":831.807}
