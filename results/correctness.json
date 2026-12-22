@@ -1,0 +1,16 @@
+{
+ "planted": {
+  "add": 600,
+  "delete": 600,
+  "edit": 600,
+  "formatting": 600
+ },
+ "found": {
+  "add": 600,
+  "delete": 600,
+  "edit": 600,
+  "formatting": 600
+ },
+ "missed": 0,
+ "false_alarms": 0
+}

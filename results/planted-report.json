@@ -1,0 +1,851 @@
+{
+ "changes": [
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "added",
+   "field": "",
+   "events": 200
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "bin",
+   "events": 19
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "block",
+   "events": 8
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "boro",
+   "events": 23
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "device_number",
+   "events": 16
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "lot",
+   "events": 21
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "number",
+   "events": 20
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "violation_category",
+   "events": 13
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "violation_number",
+   "events": 20
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "violation_type",
+   "events": 17
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "correction to an old record",
+   "field": "violation_type_code",
+   "events": 6
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "date moved",
+   "field": "disposition_date",
+   "events": 16
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "date moved",
+   "field": "issue_date",
+   "events": 21
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "bin",
+   "events": 12
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "block",
+   "events": 27
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "boro",
+   "events": 21
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "device_number",
+   "events": 14
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "disposition_date",
+   "events": 13
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "issue_date",
+   "events": 17
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "lot",
+   "events": 14
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "number",
+   "events": 18
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "violation_category",
+   "events": 13
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "violation_number",
+   "events": 13
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "violation_type",
+   "events": 18
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-23T18:08:36Z",
+   "kind": "formatting only",
+   "field": "violation_type_code",
+   "events": 20
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-24T18:08:36Z",
+   "kind": "missing",
+   "field": "",
+   "events": 200
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "added",
+   "field": "",
+   "events": 200
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "block",
+   "events": 14
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "boroid",
+   "events": 9
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "buildingid",
+   "events": 13
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "class",
+   "events": 17
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "currentstatus",
+   "events": 6
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "currentstatusid",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "lot",
+   "events": 5
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "novid",
+   "events": 4
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "novtype",
+   "events": 9
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "ordernumber",
+   "events": 13
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "rentimpairing",
+   "events": 18
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "correction to an old record",
+   "field": "violationstatus",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "approveddate",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "certifieddate",
+   "events": 2
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "currentstatusdate",
+   "events": 7
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "inspectiondate",
+   "events": 7
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "newcorrectbydate",
+   "events": 2
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "novissueddate",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "originalcertifybydate",
+   "events": 12
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "date moved",
+   "field": "originalcorrectbydate",
+   "events": 13
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "approveddate",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "block",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "boroid",
+   "events": 13
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "buildingid",
+   "events": 5
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "certifieddate",
+   "events": 3
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "class",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "currentstatus",
+   "events": 15
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "currentstatusdate",
+   "events": 12
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "currentstatusid",
+   "events": 11
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "inspectiondate",
+   "events": 13
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "lot",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "novid",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "novissueddate",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "novtype",
+   "events": 16
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "ordernumber",
+   "events": 10
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "originalcertifybydate",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "originalcorrectbydate",
+   "events": 21
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "rentimpairing",
+   "events": 8
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "formatting only",
+   "field": "violationstatus",
+   "events": 9
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "routine progress",
+   "field": "currentstatus",
+   "events": 7
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "routine progress",
+   "field": "currentstatusid",
+   "events": 3
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-23T18:21:19Z",
+   "kind": "routine progress",
+   "field": "novid",
+   "events": 5
+  },
+  {
+   "dataset": "hpd-violations",
+   "scan": "2026-12-24T18:21:19Z",
+   "kind": "missing",
+   "field": "",
+   "events": 200
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "added",
+   "field": "",
+   "events": 200
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "action",
+   "events": 19
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "boro",
+   "events": 27
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "critical_flag",
+   "events": 19
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "grade",
+   "events": 12
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "score",
+   "events": 23
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "correction to an old record",
+   "field": "violation_description",
+   "events": 24
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "date moved",
+   "field": "grade_date",
+   "events": 27
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "action",
+   "events": 42
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "boro",
+   "events": 31
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "critical_flag",
+   "events": 30
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "grade",
+   "events": 9
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "grade_date",
+   "events": 16
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "score",
+   "events": 36
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "formatting only",
+   "field": "violation_description",
+   "events": 36
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "action",
+   "events": 10
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "boro",
+   "events": 7
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "critical_flag",
+   "events": 9
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "grade",
+   "events": 7
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "score",
+   "events": 5
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-23T18:12:26Z",
+   "kind": "unknown",
+   "field": "violation_description",
+   "events": 11
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "scan": "2026-12-24T18:12:26Z",
+   "kind": "missing",
+   "field": "",
+   "events": 200
+  }
+ ],
+ "scans": [
+  {
+   "dataset": "dob-violations",
+   "meta": {
+    "dataset": "dob-violations",
+    "id": "3h2n-5cm9",
+    "where": "boro='5'",
+    "started": "2026-12-22T18:08:36Z",
+    "finished": "2026-12-22T18:12:20Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "dob-violations",
+   "meta": {
+    "dataset": "dob-violations",
+    "id": "3h2n-5cm9",
+    "where": "boro='5'",
+    "started": "2026-12-23T18:08:36Z",
+    "finished": "2026-12-23T18:08:36Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 400,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 200,
+   "records_absent_once": 200
+  },
+  {
+   "dataset": "dob-violations",
+   "meta": {
+    "dataset": "dob-violations",
+    "id": "3h2n-5cm9",
+    "where": "boro='5'",
+    "started": "2026-12-24T18:08:36Z",
+    "finished": "2026-12-24T18:08:36Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "hpd-violations",
+   "meta": {
+    "dataset": "hpd-violations",
+    "id": "wvxf-dwi5",
+    "where": "boroid='5'",
+    "started": "2026-12-22T18:21:19Z",
+    "finished": "2026-12-22T18:29:33Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "hpd-violations",
+   "meta": {
+    "dataset": "hpd-violations",
+    "id": "wvxf-dwi5",
+    "where": "boroid='5'",
+    "started": "2026-12-23T18:21:19Z",
+    "finished": "2026-12-23T18:21:19Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 400,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 200,
+   "records_absent_once": 200
+  },
+  {
+   "dataset": "hpd-violations",
+   "meta": {
+    "dataset": "hpd-violations",
+    "id": "wvxf-dwi5",
+    "where": "boroid='5'",
+    "started": "2026-12-24T18:21:19Z",
+    "finished": "2026-12-24T18:21:19Z",
+    "rows_reported_before": 10000,
+    "rows_reported_after": 10000,
+    "rows_read": 10000
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "meta": {
+    "dataset": "restaurant-inspections",
+    "id": "43nn-pn8j",
+    "where": "",
+    "started": "2026-12-22T18:12:26Z",
+    "finished": "2026-12-22T18:21:18Z",
+    "rows_reported_before": 10009,
+    "rows_reported_after": 10009,
+    "rows_read": 10009
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "meta": {
+    "dataset": "restaurant-inspections",
+    "id": "43nn-pn8j",
+    "where": "",
+    "started": "2026-12-23T18:12:26Z",
+    "finished": "2026-12-23T18:12:26Z",
+    "rows_reported_before": 10009,
+    "rows_reported_after": 10009,
+    "rows_read": 10009
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 400,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 200,
+   "records_absent_once": 200
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "meta": {
+    "dataset": "restaurant-inspections",
+    "id": "43nn-pn8j",
+    "where": "",
+    "started": "2026-12-24T18:12:26Z",
+    "finished": "2026-12-24T18:12:26Z",
+    "rows_reported_before": 10009,
+    "rows_reported_after": 10009,
+    "rows_read": 10009
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 10000,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  }
+ ],
+ "seals": [
+  {
+   "day": "2026-12-23",
+   "events": 1800,
+   "hash": "cbcf176829224b5fbe8242157e4cbf369b22b5e24b5e13590a2b5da3e220993e"
+  },
+  {
+   "day": "2026-12-24",
+   "events": 600,
+   "hash": "edea19c179930e420cc050a1d57703ca1ac2481fd4c948a4b001d8cffded036d"
+  }
+ ]
+}
