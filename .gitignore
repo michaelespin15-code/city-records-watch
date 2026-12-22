@@ -1,0 +1,4 @@
+/bin/
+/captures/
+*.ndjson.gz
+!testdata/*.ndjson.gz
