@@ -5,6 +5,11 @@ jobs:
   rolling-update:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    # The zero delay run is the control: it shows the test can see failures.
+    strategy:
+      fail-fast: false
+      matrix: {drain: [5s, 0s]}
+    env: {DRAIN: "${{ matrix.drain }}"}
     steps:
       - uses: actions/checkout@v5
       - uses: helm/kind-action@v1
