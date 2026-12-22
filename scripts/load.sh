@@ -19,6 +19,10 @@ explain() {
 measure() {
   echo "== $1"
   explain
+  echo "plan the server may reuse for any kind:"
+  psql "$DATABASE_URL" -At -c "SET plan_cache_mode = force_generic_plan" \
+    -c "PREPARE page(bigint, text) AS SELECT * FROM events WHERE id > \$1 AND kind = \$2 ORDER BY id LIMIT 101" \
+    -c "EXPLAIN (ANALYZE, COSTS OFF) EXECUTE page(0, 'reappeared')" | grep -E 'Scan|Sort|Rows Removed|Execution'
   # each path on its own shows which one is slow
   for path in ${paths//,/ }; do
     echo "alone: $path $(./bin/loadgen -paths "$path" -workers 16 -duration 5s)"

@@ -24,7 +24,14 @@ var schema string
 type Store struct{ DB *pgxpool.Pool }
 
 func Open(ctx context.Context, url string) (*Store, error) {
-	db, err := pgxpool.New(ctx, url)
+	config, err := pgxpool.ParseConfig(url)
+	if err != nil {
+		return nil, err
+	}
+	// pgx prepares statements. After a few runs Postgres may then reuse one
+	// general plan, which walks the whole log to find a rare kind of change.
+	config.ConnConfig.RuntimeParams["plan_cache_mode"] = "force_custom_plan"
+	db, err := pgxpool.NewWithConfig(ctx, config)
 	if err != nil {
 		return nil, err
 	}
