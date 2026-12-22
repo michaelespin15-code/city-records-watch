@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"time"
 
 	"github.com/nats-io/nats.go"
@@ -21,7 +22,8 @@ const (
 	consumerName = "recorder"
 	batchSize    = 500
 	// The stream is a buffer, not storage. A full one makes the watcher wait.
-	maxBytes = 64 << 20
+	maxBytes        = 64 << 20
+	publishPatience = 10 * time.Minute
 )
 
 // Message is one batch of records, or the end of a scan.
@@ -60,19 +62,29 @@ func (b *Bus) send(ctx context.Context, m Message) error {
 	if err != nil {
 		return err
 	}
+	// A slow or full server is waited out. A publish that did arrive before
+	// timing out is sent twice, which the recorder ignores.
+	deadline := time.Now().Add(publishPatience)
 	for {
-		_, err = b.js.Publish(ctx, subject, body)
-		var api *jetstream.APIError
-		// 10077 is the server saying the stream is full.
-		if !errors.As(err, &api) || api.ErrorCode != 10077 {
+		attempt, cancel := context.WithTimeout(ctx, 30*time.Second)
+		_, err = b.js.Publish(attempt, subject, body)
+		cancel()
+		if err == nil || ctx.Err() != nil || !transient(err) || time.Now().After(deadline) {
 			return err
 		}
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
-		case <-time.After(200 * time.Millisecond):
+		case <-time.After(500 * time.Millisecond):
 		}
 	}
+}
+
+func transient(err error) bool {
+	var api *jetstream.APIError
+	// 10077 is the server saying the stream is full.
+	full := errors.As(err, &api) && api.ErrorCode == 10077
+	return full || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, nats.ErrTimeout)
 }
 
 // PublishScan sends a scan's records in batches and then its end marker. A
@@ -136,8 +148,9 @@ func (b *Bus) Consume(ctx context.Context, drain bool, handle func(context.Conte
 			_ = msg.Nak()
 			return err
 		}
+		// An acknowledgement that gets lost only means the message comes again.
 		if err := msg.DoubleAck(ctx); err != nil {
-			return err
+			slog.Warn("acknowledgement not confirmed", "error", err)
 		}
 	}
 	return nil

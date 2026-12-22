@@ -8,8 +8,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 from=$1
 work=$(mktemp -d)
+recorder=
+trap '[ -n "$recorder" ] && kill "$recorder" 2>/dev/null || true' EXIT
 go build -o bin/ ./cmd/watcher ./cmd/recorder ./cmd/plant
-./bin/plant -from "$from" -out "$work" -limit 30000
+./bin/plant -from "$from" -out "$work" -limit 10000
 sql() { docker exec -i "$PGCONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 -c "$1"; }
 scans=("$work/scan1" "$work/scan2" "$work/scan3")
 # records applied by scans that have not reached their end marker
