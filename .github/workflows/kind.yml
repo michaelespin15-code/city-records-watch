@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: helm/kind-action@v1
+        with: {cluster_name: kind}
       - run: bash scripts/rolling.sh
       - if: failure()
         run: kubectl get pods -o wide; kubectl describe pods | tail -60; kubectl logs deploy/api --tail=40

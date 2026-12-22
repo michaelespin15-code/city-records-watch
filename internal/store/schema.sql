@@ -19,6 +19,9 @@ CREATE TABLE IF NOT EXISTS events (
 	-- a replayed message cannot create a second event
 	UNIQUE (dataset, key, scan, field, kind)
 );
+-- without these a filtered page walks the whole log looking for its rows
+CREATE INDEX IF NOT EXISTS events_by_kind ON events (kind, id);
+CREATE INDEX IF NOT EXISTS events_by_dataset ON events (dataset, id);
 CREATE TABLE IF NOT EXISTS scans (
 	dataset         text NOT NULL,
 	scan            text NOT NULL,
