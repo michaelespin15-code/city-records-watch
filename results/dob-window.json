@@ -1,0 +1,93 @@
+{
+ "changes": [
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-22T18:45:29Z",
+   "kind": "added",
+   "field": "",
+   "events": 1
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-22T18:45:29Z",
+   "kind": "correction to an old record",
+   "field": "number",
+   "events": 1
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-22T18:45:29Z",
+   "kind": "routine progress",
+   "field": "disposition_comments",
+   "events": 1
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-22T18:45:29Z",
+   "kind": "routine progress",
+   "field": "disposition_date",
+   "events": 1
+  },
+  {
+   "dataset": "dob-violations",
+   "scan": "2026-12-22T18:45:29Z",
+   "kind": "routine progress",
+   "field": "violation_category",
+   "events": 1
+  }
+ ],
+ "scans": [
+  {
+   "dataset": "dob-violations",
+   "meta": {
+    "dataset": "dob-violations",
+    "id": "3h2n-5cm9",
+    "where": "boro='5'",
+    "started": "2026-12-22T18:08:36Z",
+    "finished": "2026-12-22T18:12:20Z",
+    "rows_reported_before": 69595,
+    "rows_reported_after": 69595,
+    "rows_read": 69595
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 69595,
+   "records_marked_updated": 0,
+   "records_changed": 0,
+   "records_marked_updated_and_changed": 0,
+   "records_added": 0,
+   "records_absent_once": 0
+  },
+  {
+   "dataset": "dob-violations",
+   "meta": {
+    "dataset": "dob-violations",
+    "id": "3h2n-5cm9",
+    "where": "boro='5'",
+    "mode": "full",
+    "started": "2026-12-22T18:45:29Z",
+    "finished": "2026-12-22T18:46:09Z",
+    "rows_reported_before": 69596,
+    "rows_reported_after": 69596,
+    "rows_read": 69596,
+    "version_before": 1797964820,
+    "version_after": 1797964820
+   },
+   "done": true,
+   "complete": true,
+   "records_seen": 69596,
+   "records_marked_updated": 1,
+   "records_changed": 1,
+   "records_marked_updated_and_changed": 1,
+   "records_added": 1,
+   "records_absent_once": 0
+  }
+ ],
+ "seals": [
+  {
+   "day": "2026-12-22",
+   "events": 5,
+   "hash": "cbcdd580a42bdf0a8bed5c66e0f38c93e9968a0bb94c210435368be173d20802"
+  }
+ ]
+}
