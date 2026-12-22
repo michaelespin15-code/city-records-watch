@@ -10,7 +10,7 @@ Island, 69,595 rows, copies taken at 18:08 and 18:45 UTC ([results/dob-window.js
 
 | Over that window | Count |
 |---|---|
-| Records the city marked as updated | 1 |
+| Existing records the city marked as updated | 1 |
 | Of those, changed in a kept field | 1 (4 fields: an active violation was dismissed) |
 | Records changed without being marked | 0 |
 | Records added / missing | 1 / not testable: missing needs two later complete copies |
@@ -28,7 +28,7 @@ concurrent requests, load tool on the same machine, three 30 second runs:
 
 | | requests/s | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|
-| Index only | 61, 61, 61 | 302, 297, 302 | 673, 734, 654 | 962, 978, 965 |
+| Index only | 72, 73, 71 | 246, 246, 265 | 591, 579, 572 | 827, 811, 832 |
 | Index and plan fix | 2525, 2568, 2471 | 5.8, 5.7, 5.9 | 10.6, 10.3, 10.9 | 12.9, 12.3, 13.8 |
 
 The bottleneck was one request, `?kind=` for a rare kind (12 to 15 requests/s on its own).
@@ -37,7 +37,8 @@ plan that walked all 1,000,000 events. Forcing a plan per value *and* the index 
 either one alone did not ([before](results/load-before-plan-fix.txt), [after](results/load-after-plan-fix.txt)).
 
 **Rolling update in kind**, 8 clients on new connections ([log](results/rolling.txt)):
-**0 failed of 136,008** with a 5 second drain delay; 54 of 257,185 failed without it.
+**0 failed of 136,008** with a 5 second drain delay; 54 of 257,185 failed without it. One run
+of each, on separate machines; the run with the delay was slower (1,511 requests/s against 2,857).
 
 ## Shape
 ```
