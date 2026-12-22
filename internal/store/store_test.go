@@ -6,6 +6,8 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/michaelespin15-code/city-records-watch/internal/capture"
 	"github.com/michaelespin15-code/city-records-watch/internal/dataset"
 	"github.com/michaelespin15-code/city-records-watch/internal/track"
@@ -14,7 +16,7 @@ import (
 const name = "dob-violations"
 
 // These need a real Postgres. CI provides one; locally set TEST_DATABASE_URL.
-// Each test empties the tables, so never point it at data you want.
+// Each test drops the tables, so never point it at data you want.
 func open(t *testing.T) *Store {
 	url := os.Getenv("TEST_DATABASE_URL")
 	if url == "" {
@@ -26,10 +28,11 @@ func open(t *testing.T) *Store {
 		t.Fatal(err)
 	}
 	t.Cleanup(s.DB.Close)
-	if err := s.Migrate(ctx); err != nil {
+	// Rebuilt each time, so the test runs against the schema in this tree.
+	if _, err := s.DB.Exec(ctx, "DROP TABLE IF EXISTS records, events, scans, seals"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.DB.Exec(ctx, "TRUNCATE records, events, scans, seals RESTART IDENTITY"); err != nil {
+	if err := s.Migrate(ctx); err != nil {
 		t.Fatal(err)
 	}
 	return s
@@ -155,5 +158,24 @@ func TestVerifyFindsAnEditedLog(t *testing.T) {
 	}
 	if s.Verify(context.Background()) == nil {
 		t.Fatal("an edited event passed")
+	}
+}
+
+// The database itself refuses a second copy of an event, whatever the code
+// above it does.
+func TestTheDatabaseKeyStopsADuplicate(t *testing.T) {
+	s := open(t)
+	meta := scanOf("2026-12-01T00:00:00Z", nil).meta
+	change := []track.Change{{Key: "1", Column: "class", Old: "A", New: "B", Kind: track.Unknown}}
+	for range 2 {
+		err := pgx.BeginFunc(context.Background(), s.DB, func(tx pgx.Tx) error {
+			return logChanges(context.Background(), tx, meta, change)
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := log(t, s); len(got) != 1 {
+		t.Fatalf("%d events for one change", len(got))
 	}
 }
