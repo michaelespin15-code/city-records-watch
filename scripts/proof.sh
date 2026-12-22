@@ -11,10 +11,12 @@ work=$(mktemp -d)
 go build -o bin/ ./cmd/watcher ./cmd/recorder ./cmd/plant
 ./bin/plant -from "$from" -out "$work"
 sql() { docker exec -i "$PGCONTAINER" psql -q -U postgres -v ON_ERROR_STOP=1 -c "$1"; }
-send() { for dir in "$from" "$work/scan2" "$work/scan3"; do ./bin/watcher -replay "$dir"; done; }
+scans=("$work/scan1" "$work/scan2" "$work/scan3")
+# records applied by scans that have not reached their end marker
+midway() { docker exec "$PGCONTAINER" psql -At -U postgres -d killed -c "SELECT coalesce(sum(seen),0) FROM scans WHERE NOT done" 2>/dev/null || echo 0; }
 
 sql "DROP DATABASE IF EXISTS clean" ; sql "CREATE DATABASE clean"
-for dir in "$from" "$work/scan2" "$work/scan3"; do
+for dir in "${scans[@]}"; do
   ./bin/watcher -replay "$dir"
   ./bin/recorder -drain -db "$DB_BASE/clean"
 done
@@ -26,21 +28,23 @@ sql "DROP DATABASE clean"
 
 sql "DROP DATABASE IF EXISTS killed" ; sql "CREATE DATABASE killed"
 kills=0
+killed_at=()
 for round in 1 2 3; do
-  for dir in "$from" "$work/scan2" "$work/scan3"; do
-    ./bin/watcher -replay "$dir" &
-    sender=$!
+  for dir in "${scans[@]}"; do
+    ./bin/watcher -replay "$dir"
     if [ "$round" = 1 ]; then
       ./bin/recorder -db "$DB_BASE/killed" 2>/dev/null &
       recorder=$!
-      sleep 7
-      kill -9 $recorder && kills=$((kills + 1))
-      wait $recorder 2>/dev/null || true
+      n=0
+      for _ in $(seq 600); do
+        n=$(midway)
+        [ "${n:-0}" -gt 0 ] && break
+        sleep 0.1
+      done
+      kill -9 "$recorder"
+      wait "$recorder" 2>/dev/null || true
+      if [ "${n:-0}" -gt 0 ]; then kills=$((kills + 1)); killed_at+=("$n"); fi
     fi
-    ./bin/recorder -drain -db "$DB_BASE/killed" &
-    drain=$!
-    wait $sender
-    wait $drain
     ./bin/recorder -drain -db "$DB_BASE/killed"
   done
 done
@@ -48,6 +52,7 @@ done
 sql "DROP DATABASE killed"
 same=false
 cmp -s "$work/clean.jsonl" "$work/killed.jsonl" && same=true
-printf '{"recorder_kills": %d, "extra_full_replays": 2, "events_clean": %d, "events_after_kills_and_replays": %d, "identical": %s}\n' \
-  "$kills" "$(wc -l < "$work/clean.jsonl")" "$(wc -l < "$work/killed.jsonl")" "$same" | tee results/replay.json
+at=$(IFS=,; echo "${killed_at[*]}")
+printf '{"recorder_kills_mid_scan": %d, "records_applied_when_killed": [%s], "extra_full_replays": 2, "events_clean": %d, "events_after_kills_and_replays": %d, "identical": %s}\n' \
+  "$kills" "$at" "$(wc -l < "$work/clean.jsonl")" "$(wc -l < "$work/killed.jsonl")" "$same" | tee results/replay.json
 $same

@@ -1,7 +1,7 @@
 // Command plant makes copies of a saved scan with known edits, deletions,
 // additions and a shuffled order, then scores what the recorder found.
 //
-//	plant -from DIR -out DIR2            write DIR2/scan2, DIR2/scan3 and DIR2/plant.json
+//	plant -from DIR -out DIR2            write DIR2/scan1, scan2, scan3 and plant.json
 //	plant -score DIR2/plant.json -events FILE
 package main
 
@@ -36,12 +36,13 @@ func main() {
 	score := flag.String("score", "", "plant.json to score against")
 	events := flag.String("events", "", "event lines written by recorder -dump")
 	each := flag.Int("each", 200, "plants of each sort per dataset")
+	limit := flag.Int("limit", 40000, "records per dataset to start from, 0 for all")
 	flag.Parse()
 	var err error
 	if *score != "" {
 		err = runScore(*score, *events)
 	} else {
-		err = runMake(*from, *out, *each)
+		err = runMake(*from, *out, *each, *limit)
 	}
 	if err != nil {
 		slog.Error("plant failed", "error", err)
@@ -49,12 +50,20 @@ func main() {
 	}
 }
 
-func runMake(from, out string, each int) error {
+func runMake(from, out string, each, limit int) error {
 	random := rand.New(rand.NewPCG(1, 2)) // fixed, so a run can be repeated
 	var plants []Plant
 	for _, d := range dataset.All {
 		meta, records, err := capture.Load(from, d)
 		if err != nil {
+			return err
+		}
+		if limit > 0 && len(records) > limit {
+			records = records[:limit]
+		}
+		meta.RowsRead = rowCount(records)
+		meta.ReportedBefore, meta.ReportedAfter = meta.RowsRead, meta.RowsRead
+		if err := capture.Save(filepath.Join(out, "scan1"), meta, records); err != nil {
 			return err
 		}
 		records, made := change(d, records, each, random)
@@ -67,10 +76,7 @@ func runMake(from, out string, each int) error {
 			next := meta
 			next.Started = start.Add(time.Duration(day+1) * 24 * time.Hour).Format(time.RFC3339)
 			next.Finished = next.Started
-			next.RowsRead = 0
-			for _, r := range records {
-				next.RowsRead += len(r.Rows)
-			}
+			next.RowsRead = rowCount(records)
 			next.ReportedBefore, next.ReportedAfter = next.RowsRead, next.RowsRead
 			shuffled := slices.Clone(records)
 			random.Shuffle(len(shuffled), func(i, j int) { shuffled[i], shuffled[j] = shuffled[j], shuffled[i] })
@@ -85,6 +91,14 @@ func runMake(from, out string, each int) error {
 	}
 	slog.Info("planted", "changes", len(plants))
 	return os.WriteFile(filepath.Join(out, "plant.json"), body, 0o644)
+}
+
+func rowCount(records []capture.Record) int {
+	n := 0
+	for _, r := range records {
+		n += len(r.Rows)
+	}
+	return n
 }
 
 // change edits, deletes and adds records that have a single row, so each plant
