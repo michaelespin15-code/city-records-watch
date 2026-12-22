@@ -1,0 +1,54 @@
+{
+ "first_copies": [
+  {
+   "dataset": "dob-violations",
+   "id": "3h2n-5cm9",
+   "where": "boro='5'",
+   "started": "2026-12-22T18:08:36Z",
+   "rows_reported_before": 69595,
+   "rows_reported_after": 69595,
+   "rows_read": 69595,
+   "finished": "2026-12-22T18:12:20Z",
+   "records": 69595,
+   "keys_shared_by_several_rows": 0,
+   "extra_identical_rows": 0,
+   "oldest_updated_at": "2025-03-03T14:15:14.576Z",
+   "newest_updated_at": "2026-12-18T18:45:18.675Z"
+  },
+  {
+   "dataset": "hpd-violations",
+   "id": "wvxf-dwi5",
+   "where": "boroid='5'",
+   "started": "2026-12-22T18:21:19Z",
+   "rows_reported_before": 194644,
+   "rows_reported_after": 194644,
+   "rows_read": 194644,
+   "finished": "2026-12-22T18:29:33Z",
+   "records": 194644,
+   "keys_shared_by_several_rows": 0,
+   "extra_identical_rows": 0,
+   "oldest_updated_at": "2020-11-09T17:53:48.034Z",
+   "newest_updated_at": "2026-12-22T15:51:14.811Z"
+  },
+  {
+   "dataset": "restaurant-inspections",
+   "id": "43nn-pn8j",
+   "where": "",
+   "started": "2026-12-22T18:12:26Z",
+   "rows_reported_before": 296005,
+   "rows_reported_after": 296005,
+   "rows_read": 296005,
+   "finished": "2026-12-22T18:21:18Z",
+   "records": 295780,
+   "keys_shared_by_several_rows": 225,
+   "extra_identical_rows": 225,
+   "oldest_updated_at": "2026-12-21T23:05:32.550Z",
+   "newest_updated_at": "2026-12-21T23:12:26.658Z"
+  }
+ ],
+ "dob_citywide": {
+  "day": "2026-12-22",
+  "rows_marked_updated": 177,
+  "of_those_created_that_day": 177
+ }
+}
