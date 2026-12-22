@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -43,6 +44,17 @@ func events(ctx context.Context, q querier, f Filter) ([]track.Event, error) {
 	if f.Limit > 0 {
 		query += fmt.Sprintf(" LIMIT %d", f.Limit)
 	}
+	return collect(ctx, q, query, args...)
+}
+
+// sealable is every event except those of a scan still being applied, by day.
+func sealable(ctx context.Context, q querier) ([]track.Event, error) {
+	return collect(ctx, q, `SELECT id, dataset, key, scan, field, old, new, kind, seen_at FROM events e
+		WHERE NOT EXISTS (SELECT 1 FROM scans s WHERE s.dataset=e.dataset AND s.scan=e.scan AND NOT s.done)
+		ORDER BY seen_at, id`)
+}
+
+func collect(ctx context.Context, q querier, query string, args ...any) ([]track.Event, error) {
 	rows, err := q.Query(ctx, query, args...)
 	if err != nil {
 		return nil, err
@@ -133,7 +145,7 @@ func (s *Store) Summary(ctx context.Context) ([]Count, error) {
 }
 
 func reseal(ctx context.Context, tx pgx.Tx) error {
-	all, err := events(ctx, tx, Filter{})
+	all, err := sealable(ctx, tx)
 	if err != nil {
 		return err
 	}
@@ -148,21 +160,27 @@ func reseal(ctx context.Context, tx pgx.Tx) error {
 	return nil
 }
 
-func (s *Store) Seals(ctx context.Context) ([]track.Seal, error) {
-	rows, err := s.DB.Query(ctx, "SELECT day, events, hash FROM seals ORDER BY day")
+func (s *Store) Seals(ctx context.Context) ([]track.Seal, error) { return seals(ctx, s.DB) }
+
+func seals(ctx context.Context, q querier) ([]track.Seal, error) {
+	rows, err := q.Query(ctx, "SELECT day, events, hash FROM seals ORDER BY day")
 	if err != nil {
 		return nil, err
 	}
 	return pgx.CollectRows(rows, pgx.RowToStructByPos[track.Seal])
 }
 
+var errBroken = errors.New("log does not match its seals")
+
 // Verify recomputes the chain and names the first day that no longer matches.
-func (s *Store) Verify(ctx context.Context) error {
-	stored, err := s.Seals(ctx)
+func (s *Store) Verify(ctx context.Context) error { return verify(ctx, s.DB) }
+
+func verify(ctx context.Context, q querier) error {
+	stored, err := seals(ctx, q)
 	if err != nil {
 		return err
 	}
-	all, err := s.Events(ctx, Filter{})
+	all, err := sealable(ctx, q)
 	if err != nil {
 		return err
 	}
@@ -170,7 +188,7 @@ func (s *Store) Verify(ctx context.Context) error {
 	for i := range max(len(stored), len(computed)) {
 		if i >= len(stored) || i >= len(computed) || stored[i] != computed[i] {
 			day := append(stored, computed...)[i].Day
-			return fmt.Errorf("log does not match its seals from %s on", day)
+			return fmt.Errorf("%w from %s on", errBroken, day)
 		}
 	}
 	return nil

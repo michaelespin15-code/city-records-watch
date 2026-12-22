@@ -70,9 +70,9 @@ go test ./...                                    # set TEST_DATABASE_URL for sto
 - **Restaurant rows** have no identifier. The key is business, date, violation code and
   inspection type. Rows sharing a key are reported as counts, never as field edits.
 - **Seals**: each day's events are hashed together with the previous day's hash, and
-  `recorder -verify` recomputes them. This catches an edit made to the events table alone.
-  Someone who can write the database can rewrite the seals too; only a hash kept somewhere
-  else would show that.
+  `recorder -verify` recomputes them. This catches an edit made to the events table alone,
+  and a broken log is never sealed again, so a later scan cannot hide it. Someone who can
+  write the database can rewrite the seals too; only a hash kept elsewhere would show that.
 - **Privacy**: columns are an explicit list. No owner, respondent, officer, business name,
   phone or apartment columns. Free text is stored as a short digest.
 

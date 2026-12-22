@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -236,6 +237,11 @@ func (s *Store) FinishScan(ctx context.Context, meta capture.Meta, keys int) err
 		if done {
 			return nil
 		}
+		// Checked before this scan's own events join the sealed ones.
+		broken := verify(ctx, tx)
+		if broken != nil && !errors.Is(broken, errBroken) {
+			return broken
+		}
 		complete := meta.Complete() && seen == keys
 		missedOnce := 0
 		if complete {
@@ -255,6 +261,11 @@ func (s *Store) FinishScan(ctx context.Context, meta capture.Meta, keys int) err
 		if _, err := tx.Exec(ctx, `UPDATE scans SET done=true, complete=$3, meta=$4, missed_once=$5
 			WHERE dataset=$1 AND scan=$2`, meta.Dataset, meta.Started, complete, body, missedOnce); err != nil {
 			return err
+		}
+		if broken != nil {
+			// Sealing again would hide the edit, so the old seals stay.
+			slog.Error("log not sealed", "error", broken)
+			return nil
 		}
 		return reseal(ctx, tx)
 	})

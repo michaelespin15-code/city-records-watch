@@ -179,3 +179,53 @@ func TestTheDatabaseKeyStopsADuplicate(t *testing.T) {
 		t.Fatalf("%d events for one change", len(got))
 	}
 }
+
+// The next scan must not seal an edited log as if it were the original.
+func TestALaterScanDoesNotHideAnEdit(t *testing.T) {
+	s := open(t)
+	base := sample(t)
+	apply(t, s, scanOf("2026-12-01T00:00:00Z", base))
+	apply(t, s, scanOf("2026-12-02T00:00:00Z", edited(base)))
+	if _, err := s.DB.Exec(context.Background(), "UPDATE events SET old = 'other'"); err != nil {
+		t.Fatal(err)
+	}
+	apply(t, s, scanOf("2026-12-03T00:00:00Z", base))
+	if s.Verify(context.Background()) == nil {
+		t.Fatal("an edited event passed after the next scan")
+	}
+}
+
+func TestVerifyPassesInTheMiddleOfAScan(t *testing.T) {
+	s := open(t)
+	base := sample(t)
+	apply(t, s, scanOf("2026-12-01T00:00:00Z", base))
+	running := scanOf("2026-12-02T00:00:00Z", edited(base))
+	if err := s.ApplyBatch(context.Background(), running.meta, running.records[:1]); err != nil {
+		t.Fatal(err)
+	}
+	if len(log(t, s)) != 1 {
+		t.Fatal("want one event waiting to be sealed")
+	}
+	if err := s.Verify(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Two datasets replayed one after the other bring back an earlier day.
+func TestADayThatArrivesInTwoPartsIsSealedOnce(t *testing.T) {
+	s := open(t)
+	base := sample(t)
+	other := func(started string, status string) scan {
+		sc := scanOf(started, []capture.Record{{Key: "1", Rows: []capture.Row{{"violationstatus": status}}}})
+		sc.meta.Dataset = "hpd-violations"
+		return sc
+	}
+	apply(t, s, scanOf("2026-12-01T00:00:00Z", base))
+	apply(t, s, scanOf("2026-12-02T00:00:00Z", edited(base)))
+	apply(t, s, scanOf("2026-12-03T00:00:00Z", base))
+	apply(t, s, other("2026-12-01T01:00:00Z", "Open"))
+	apply(t, s, other("2026-12-02T01:00:00Z", "Close"))
+	if err := s.Verify(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}
